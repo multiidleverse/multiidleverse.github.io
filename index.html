@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MultiIdleVerse — ferramentas de fã para jogos idle</title>
+  <meta name="description" content="Apps grátis e de código aberto para quem joga idle em várias contas: tudo numa janela, recompra automática, ganhos por hora e avisos. Projetos de fã, não oficiais.">
+  <meta property="og:title" content="MultiIdleVerse">
+  <meta property="og:description" content="Ferramentas de fã para jogos idle: várias contas numa janela, recompra, ganhos e avisos.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://multiidleverse.github.io/">
+  <meta property="og:image" content="https://multiidleverse.github.io/img/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:locale" content="pt_BR">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#f0a63a">
+  <link rel="canonical" href="https://multiidleverse.github.io/">
+  <link rel="icon" href="img/logo.svg" type="image/svg+xml">
+  <style>
+    :root {
+      --bg: #0d0f13; --bg2: #14171d; --bg3: #1b1f27; --line: #262b35; --text: #e8eaef; --dim: #9198a6;
+      --accent: #f0a63a; --accent-ink: #1a1206; --ok: #5cc8a8; --violet: #9b8cff; --r: 14px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; background: var(--bg); color: var(--text); font: 16px/1.6 "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif; }
+    a { color: var(--accent); }
+    img { max-width: 100%; display: block; }
+    .wrap { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+
+    header.top { position: sticky; top: 0; z-index: 10; background: rgba(13, 15, 19, .86); backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
+    header.top .wrap { display: flex; align-items: center; gap: 14px; height: 60px; }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; letter-spacing: .2px; color: var(--text); text-decoration: none; font-size: 18px; }
+    .brand img { width: 30px; height: 30px; }
+    .brand span { color: var(--accent); }
+    nav.links { margin-left: auto; display: flex; gap: 22px; font-size: 14px; }
+    nav.links a { color: var(--dim); text-decoration: none; }
+    nav.links a:hover { color: var(--text); }
+
+    .hero { position: relative; padding: 96px 0 72px; overflow: hidden; }
+    .hero::before { content: ""; position: absolute; inset: -40% -10% auto auto; width: 720px; height: 720px; border-radius: 50%;
+      background: radial-gradient(circle, rgba(240, 166, 58, .18), transparent 62%); pointer-events: none; }
+    .hero::after { content: ""; position: absolute; left: -200px; bottom: -320px; width: 640px; height: 640px; border-radius: 50%;
+      background: radial-gradient(circle, rgba(155, 140, 255, .12), transparent 62%); pointer-events: none; }
+    .hero .wrap { position: relative; display: grid; grid-template-columns: 1.2fr .8fr; gap: 48px; align-items: center; }
+    .hero h1 { font-size: clamp(36px, 5vw, 60px); line-height: 1.05; margin: 0 0 20px; letter-spacing: -1.2px; }
+    .hero h1 em { font-style: normal; color: var(--accent); }
+    .hero p.lead { font-size: 19px; color: var(--dim); margin: 0 0 30px; max-width: 32em; }
+    .orbit { width: 100%; max-width: 360px; justify-self: center; }
+    .orbit .spin { transform-origin: 160px 160px; animation: spin 40s linear infinite; }
+    .orbit .spin2 { transform-origin: 160px 160px; animation: spin 26s linear infinite reverse; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    .btn { display: inline-flex; align-items: center; gap: 10px; padding: 14px 22px; border-radius: 12px; font-weight: 700; font-size: 16px; text-decoration: none; border: 1px solid var(--line); color: var(--text); background: var(--bg3); transition: transform .12s, background .12s; }
+    .btn:hover { transform: translateY(-1px); background: #232833; }
+    .btn.primary { background: var(--accent); color: var(--accent-ink); border-color: transparent; box-shadow: 0 8px 30px rgba(240, 166, 58, .25); }
+    .btn.primary:hover { background: #f7b553; }
+    .cta { display: flex; flex-wrap: wrap; gap: 14px; }
+
+    section { padding: 64px 0; border-top: 1px solid var(--line); }
+    section h2 { font-size: 30px; margin: 0 0 8px; letter-spacing: -.4px; }
+    section .sub { color: var(--dim); margin: 0 0 32px; max-width: 46em; }
+
+    .products { display: grid; grid-template-columns: 1.4fr 1fr; gap: 20px; }
+    .card { background: var(--bg2); border: 1px solid var(--line); border-radius: 18px; overflow: hidden; display: flex; flex-direction: column; }
+    .card .shot { aspect-ratio: 1200 / 630; background: var(--bg3) center / cover no-repeat; border-bottom: 1px solid var(--line); }
+    .card .body { padding: 22px 24px 24px; display: flex; flex-direction: column; gap: 12px; flex: 1; }
+    .card h3 { margin: 0; font-size: 22px; display: flex; align-items: center; gap: 10px; }
+    .card h3 img { width: 30px; height: 30px; }
+    .card p { margin: 0; color: var(--dim); }
+    .tags { display: flex; flex-wrap: wrap; gap: 8px; }
+    .tag { font-size: 12px; font-weight: 600; letter-spacing: .3px; border: 1px solid var(--line); border-radius: 999px; padding: 2px 10px; color: var(--dim); }
+    .tag.ok { color: var(--ok); border-color: rgba(92, 200, 168, .5); }
+    .card .cta { margin-top: auto; padding-top: 6px; }
+    .card.soon { border-style: dashed; background: transparent; justify-content: center; }
+    .card.soon .body { justify-content: center; align-items: flex-start; }
+    .card.soon .big { font-size: 40px; line-height: 1; }
+    .meta { font-size: 13px; color: var(--dim); }
+
+    .values { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+    .v { background: var(--bg2); border: 1px solid var(--line); border-radius: var(--r); padding: 20px; }
+    .v .ico { font-size: 22px; margin-bottom: 10px; }
+    .v h3 { margin: 0 0 6px; font-size: 17px; }
+    .v p { margin: 0; color: var(--dim); font-size: 14.5px; }
+
+    footer { border-top: 1px solid var(--line); padding: 32px 0 48px; color: var(--dim); font-size: 13.5px; }
+    footer .wrap { display: flex; flex-wrap: wrap; gap: 12px 32px; justify-content: space-between; }
+
+    @media (max-width: 900px) {
+      .hero { padding-top: 56px; }
+      .hero .wrap, .products { grid-template-columns: 1fr; }
+      .orbit { max-width: 240px; }
+      .values { grid-template-columns: 1fr 1fr; }
+      nav.links { display: none; }
+    }
+    @media (max-width: 560px) { .values { grid-template-columns: 1fr; } }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .btn { transition: none; } .orbit .spin, .orbit .spin2 { animation: none; } }
+  </style>
+</head>
+<body>
+  <header class="top">
+    <div class="wrap">
+      <a class="brand" href="#"><img src="img/logo.svg" alt=""><b>Multi<span>Idle</span>Verse</b></a>
+      <nav class="links">
+        <a href="#produtos">Produtos</a>
+        <a href="#como">Como funciona</a>
+        <a href="https://github.com/multiidleverse">GitHub</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="hero">
+    <div class="wrap">
+      <div>
+        <h1>Ferramentas de fã para quem joga <em>idle em várias contas</em>.</h1>
+        <p class="lead">Apps grátis e de código aberto que juntam suas contas numa janela só, repõem itens sozinhos, mostram quanto você ganha por hora e avisam quando algo importante acontece.</p>
+        <div class="cta">
+          <a class="btn primary" href="#produtos">Ver os produtos</a>
+          <a class="btn" href="https://github.com/multiidleverse">Código no GitHub</a>
+        </div>
+      </div>
+      <svg class="orbit" viewBox="-16 -16 352 352" aria-hidden="true">
+        <circle cx="160" cy="160" r="150" fill="none" stroke="#262b35" stroke-width="2"/>
+        <circle cx="160" cy="160" r="104" fill="none" stroke="#262b35" stroke-width="2"/>
+        <circle cx="160" cy="160" r="58" fill="none" stroke="#3a2a10" stroke-width="2"/>
+        <g class="spin"><circle cx="310" cy="160" r="13" fill="#5cc8a8"/><circle cx="10" cy="160" r="9" fill="#6aa8ff"/><circle cx="160" cy="10" r="7" fill="#e5606a"/></g>
+        <g class="spin2"><circle cx="264" cy="160" r="11" fill="#9b8cff"/><circle cx="56" cy="160" r="8" fill="#e8c35a"/></g>
+        <circle cx="160" cy="160" r="38" fill="#f0a63a"/>
+        <circle cx="160" cy="160" r="16" fill="#1a1206"/>
+      </svg>
+    </div>
+  </div>
+
+  <section id="produtos">
+    <div class="wrap">
+      <h2>Produtos</h2>
+      <p class="sub">Um app para cada jogo, todos com a mesma ideia: várias contas numa janela, sem complicação.</p>
+      <div class="products">
+        <article class="card">
+          <a class="shot" href="pokeidle-deck-rf/" style="background-image:url(pokeidle-deck-rf/img/og.png)" aria-label="Abrir a página do PokeIdle Deck RF"></a>
+          <div class="body">
+            <h3><img src="pokeidle-deck-rf/img/icon.png" alt="">PokeIdle Deck RF</h3>
+            <div class="tags"><span class="tag ok">Disponível</span><span class="tag">Windows</span><span class="tag">PokeIdle</span></div>
+            <p>Até 4 contas do PokeIdle lado a lado, com recompra automática de poções e pokébolas, ganhos por hora, histórico e avisos de shiny, drop raro e Prey.</p>
+            <div class="meta" id="deck-version">Grátis · código aberto</div>
+            <div class="cta">
+              <a class="btn primary" href="https://github.com/multiidleverse/pokeidle-deck-rf/releases/latest/download/PokeIdle-Deck-RF-Setup.exe">Baixar para Windows</a>
+              <a class="btn" href="pokeidle-deck-rf/">Ver página e vídeo</a>
+            </div>
+          </div>
+        </article>
+        <article class="card soon">
+          <div class="body">
+            <div class="big">✦</div>
+            <h3>Próximo jogo</h3>
+            <p>Joga outro idle em várias contas e queria um deck para ele? Conta qual é o jogo.</p>
+            <div class="cta"><a class="btn" href="https://github.com/multiidleverse/multiidleverse.github.io/issues/new?title=Sugest%C3%A3o%20de%20jogo%3A%20">Sugerir um jogo</a></div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="como">
+    <div class="wrap">
+      <h2>Como funciona</h2>
+      <p class="sub">O mesmo jeito em todos os produtos.</p>
+      <div class="values">
+        <div class="v"><div class="ico">🆓</div><h3>Grátis</h3><p>Sem assinatura, sem anúncio, sem cadastro.</p></div>
+        <div class="v"><div class="ico">🔓</div><h3>Código aberto</h3><p>Todo o código está no GitHub para quem quiser conferir.</p></div>
+        <div class="v"><div class="ico">💻</div><h3>Roda no seu PC</h3><p>Logins e dados ficam no seu computador. O app abre o site do próprio jogo.</p></div>
+        <div class="v"><div class="ico">🤝</div><h3>Feito por fã</h3><p>Nada oficial e sem ligação com os jogos. Use por sua conta.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="wrap">
+      <span>MultiIdleVerse · projetos de fã, não oficiais, sem ligação com os jogos. As marcas pertencem aos seus donos.</span>
+      <span><a href="https://github.com/multiidleverse">GitHub</a></span>
+    </div>
+  </footer>
+  <script>
+    fetch('https://api.github.com/repos/multiidleverse/pokeidle-deck-rf/releases/latest')
+      .then((r) => (r.ok ? r.json() : null))
+      .then((j) => { if (j) document.getElementById('deck-version').textContent = `Versão ${String(j.tag_name).replace(/^v/, '')} · grátis · código aberto`; })
+      .catch(() => {});
+  </script>
+</body>
+</html>
