@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>MultiIdleVerse — ferramentas de fã para jogos idle</title>
-  <meta name="description" content="Apps grátis e de código aberto para quem joga idle em várias contas: tudo numa janela, recompra automática, ganhos por hora e avisos. Projetos de fã, não oficiais.">
+  <meta name="description" content="Apps grátis para quem joga idle em várias contas: tudo numa janela, ganhos por hora e avisos. Recompra automática no Premium, R$ 9,90/mês via Pix. Projetos de fã, não oficiais.">
   <meta property="og:title" content="MultiIdleVerse">
   <meta property="og:description" content="Ferramentas de fã para jogos idle: várias contas numa janela, recompra, ganhos e avisos.">
   <meta property="og:type" content="website">
@@ -105,6 +105,7 @@
       <nav class="links">
         <a href="#produtos">Produtos</a>
         <a href="#como">Como funciona</a>
+        <a href="premium/">Premium</a>
         <a href="https://github.com/multiidleverse">GitHub</a>
       </nav>
     </div>
@@ -114,10 +115,10 @@
     <div class="wrap">
       <div>
         <h1>Ferramentas de fã para quem joga <em>idle em várias contas</em>.</h1>
-        <p class="lead">Apps grátis e de código aberto que juntam suas contas numa janela só, repõem itens sozinhos, mostram quanto você ganha por hora e avisam quando algo importante acontece.</p>
+        <p class="lead">Apps grátis que juntam suas contas numa janela só, mostram quanto você ganha por hora e avisam quando algo importante acontece. Com o Premium, eles também repõem itens sozinhos.</p>
         <div class="cta">
           <a class="btn primary" href="#produtos">Ver os produtos</a>
-          <a class="btn" href="https://github.com/multiidleverse">Código no GitHub</a>
+          <a class="btn" href="premium/">Conhecer o Premium</a>
         </div>
       </div>
       <svg class="orbit" viewBox="-16 -16 352 352" aria-hidden="true">
@@ -142,8 +143,8 @@
           <div class="body">
             <h3><img src="pokeidle-deck-rf/img/icon.png" alt="">PokeIdle Deck RF</h3>
             <div class="tags"><span class="tag ok">Disponível</span><span class="tag">Windows</span><span class="tag">PokeIdle</span></div>
-            <p>Até 4 contas do PokeIdle lado a lado, com recompra automática de poções e pokébolas, ganhos por hora, histórico e avisos de shiny, drop raro e Prey.</p>
-            <div class="meta" id="deck-version">Grátis · código aberto</div>
+            <p>Até 4 contas do PokeIdle lado a lado, com ganhos por hora, histórico e avisos de shiny, drop raro e Prey. No Premium: recompra automática de poções, revives e pokébolas.</p>
+            <div class="meta" id="deck-version">Grátis · recompra no Premium</div>
             <div class="cta">
               <a class="btn primary" href="https://github.com/multiidleverse/pokeidle-deck-rf/releases/latest/download/PokeIdle-Deck-RF-Setup.exe">Baixar para Windows</a>
               <a class="btn" href="pokeidle-deck-rf/">Ver página e vídeo</a>
@@ -167,9 +168,9 @@
       <h2>Como funciona</h2>
       <p class="sub">O mesmo jeito em todos os produtos.</p>
       <div class="values">
-        <div class="v"><div class="ico">🆓</div><h3>Grátis</h3><p>Sem assinatura, sem anúncio, sem cadastro.</p></div>
-        <div class="v"><div class="ico">🔓</div><h3>Código aberto</h3><p>Todo o código está no GitHub para quem quiser conferir.</p></div>
-        <div class="v"><div class="ico">💻</div><h3>Roda no seu PC</h3><p>Logins e dados ficam no seu computador. O app abre o site do próprio jogo.</p></div>
+        <div class="v"><div class="ico">🆓</div><h3>Grátis para usar</h3><p>Sem anúncio e sem cadastro. O Premium é opcional: R$ 9,90 por mês, só Pix, e vale para todos os apps.</p></div>
+        <div class="v"><div class="ico">🔓</div><h3>Código no GitHub</h3><p>A parte grátis de cada app está no GitHub para quem quiser conferir. Os módulos Premium são fechados.</p></div>
+        <div class="v"><div class="ico">💻</div><h3>Roda no seu PC</h3><p>Logins do jogo e dados ficam no seu computador. O Premium só guarda o e-mail da compra.</p></div>
         <div class="v"><div class="ico">🤝</div><h3>Feito por fã</h3><p>Nada oficial e sem ligação com os jogos. Use por sua conta.</p></div>
       </div>
     </div>
@@ -178,13 +179,13 @@
   <footer>
     <div class="wrap">
       <span>MultiIdleVerse · projetos de fã, não oficiais, sem ligação com os jogos. As marcas pertencem aos seus donos.</span>
-      <span><a href="https://github.com/multiidleverse">GitHub</a></span>
+      <span><a href="premium/">Premium</a> · <a href="premium/termos.html">Termos e privacidade</a> · <a href="https://github.com/multiidleverse">GitHub</a></span>
     </div>
   </footer>
   <script>
     fetch('https://api.github.com/repos/multiidleverse/pokeidle-deck-rf/releases/latest')
       .then((r) => (r.ok ? r.json() : null))
-      .then((j) => { if (j) document.getElementById('deck-version').textContent = `Versão ${String(j.tag_name).replace(/^v/, '')} · grátis · código aberto`; })
+      .then((j) => { if (j) document.getElementById('deck-version').textContent = `Versão ${String(j.tag_name).replace(/^v/, '')} · grátis · recompra no Premium`; })
       .catch(() => {});
   </script>
 </body>
