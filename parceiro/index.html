@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="referrer" content="no-referrer">
+  <title>Painel do criador | MultiIdleVerse</title>
+  <meta name="theme-color" content="#f0a63a">
+  <link rel="icon" href="../img/logo.svg" type="image/svg+xml">
+  <style>
+    :root { --bg: #0d0f13; --bg2: #14171d; --bg3: #1b1f27; --line: #262b35; --text: #e8eaef; --dim: #9198a6; --accent: #f0a63a; --accent-ink: #1a1206; --ok: #5cc8a8; --bad: #e07a7a; }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--bg); color: var(--text); font: 16px/1.6 "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif; }
+    .wrap { max-width: 880px; margin: 0 auto; padding: 0 24px; }
+    header.top { border-bottom: 1px solid var(--line); }
+    header.top .wrap { display: flex; align-items: center; height: 60px; }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; color: var(--text); text-decoration: none; font-size: 18px; }
+    .brand img { width: 30px; height: 30px; }
+    .brand span { color: var(--accent); }
+    h1 { font-size: 30px; margin: 40px 0 6px; letter-spacing: -.5px; }
+    .sub { color: var(--dim); margin: 0 0 28px; }
+    .total { background: var(--bg2); border: 1px solid rgba(240, 166, 58, .55); border-radius: 18px; padding: 24px 28px; box-shadow: 0 10px 40px rgba(240, 166, 58, .12); }
+    .total .v { font-size: 46px; font-weight: 800; line-height: 1.1; }
+    .total .l { color: var(--dim); font-size: 14px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 14px; margin: 18px 0; }
+    .card { background: var(--bg2); border: 1px solid var(--line); border-radius: 14px; padding: 16px 18px; }
+    .card .n { font-size: 24px; font-weight: 700; }
+    .card .l { font-weight: 600; }
+    .card .d { color: var(--dim); font-size: 13.5px; margin-top: 4px; }
+    .card.ok .n { color: var(--ok); }
+    .card.off .n { color: var(--dim); }
+    .info { background: var(--bg2); border: 1px solid var(--line); border-radius: 14px; padding: 16px 18px; margin: 18px 0; color: var(--dim); }
+    .info b { color: var(--text); }
+    .btn { display: inline-flex; padding: 12px 20px; border-radius: 12px; font: inherit; font-weight: 700; background: var(--accent); color: var(--accent-ink); border: 0; cursor: pointer; }
+    .btn:disabled { opacity: .55; cursor: default; }
+    .msg { padding: 60px 0; text-align: center; color: var(--dim); }
+    .msg h1 { color: var(--text); margin-top: 0; }
+    .bad { color: var(--bad); }
+    footer { border-top: 1px solid var(--line); margin-top: 40px; padding: 24px 0 44px; color: var(--dim); font-size: 13.5px; }
+    footer a { color: var(--accent); }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body>
+  <header class="top"><div class="wrap"><a class="brand" href="../"><img src="../img/logo.svg" alt=""><b>Multi<span>Idle</span>Verse</b></a></div></header>
+  <main class="wrap">
+    <div id="msg" class="msg" hidden><h1 id="msgTitle"></h1><p id="msgText"></p></div>
+    <div id="panel" hidden>
+      <h1 id="title">Painel do criador</h1>
+      <p class="sub" id="sub"></p>
+      <div class="total"><div class="l">Total ganho com o seu cupom</div><div class="v" id="total"></div><div class="l" id="totalNote"></div></div>
+      <div class="grid">
+        <div class="card"><div class="l">Em espera</div><div class="n" id="hold"></div><div class="d">Vendas dentro dos 7 dias de arrependimento do comprador.</div></div>
+        <div class="card ok"><div class="l">A receber</div><div class="n" id="due"></div><div class="d">Prazo vencido. Pago por Pix quando chegar ao mínimo.</div></div>
+        <div class="card"><div class="l">Já pago</div><div class="n" id="paid"></div><div class="d">Pix que já foi feito para você.</div></div>
+        <div class="card off"><div class="l">Cancelado</div><div class="n" id="canc"></div><div class="d">Vendas reembolsadas ou contestadas. Não contam no total.</div></div>
+      </div>
+      <div class="info" id="rules"></div>
+      <p><button class="btn" id="refresh" type="button">Atualizar</button> <span class="sub" id="when"></span></p>
+    </div>
+  </main>
+  <footer><div class="wrap">Você vê só os totais das suas comissões, nunca dados de compradores. Guarde este link: quem tiver ele vê o seu painel. Se perder ou vazar, peça um novo ao MultiIdleVerse. <a href="../premium/termos.html">Termos</a></div></footer>
+  <script>
+    const API = 'https://multiidleverse-premium.multiidleverse-premium.workers.dev';
+    const $ = (id) => document.getElementById(id);
+    const readAccess = () => { try { return decodeURIComponent(location.hash.slice(1)); } catch { return ''; } };
+    let access = readAccess();
+    const brl = (n) => 'R$ ' + Number(n).toFixed(2).replace('.', ',');
+    const vendas = (b) => `${brl(b.total)}`;
+    const qtd = (b) => `${b.count} ${b.count === 1 ? 'venda' : 'vendas'}`;
+    const day = (t) => new Date(t).toLocaleDateString('pt-BR', { day: '2-digit', month: 'long' });
+    function show(title, text) { $('panel').hidden = true; $('msg').hidden = false; $('msgTitle').textContent = title; $('msgText').textContent = text; }
+    function fill(d) {
+      $('msg').hidden = true; $('panel').hidden = false;
+      $('title').textContent = d.name ? `Olá, ${d.name}` : 'Painel do criador';
+      $('sub').textContent = `Seu cupom: ${d.code}. Quem usa paga ${d.buyerPct}% a menos no primeiro pagamento e você recebe ${d.creatorPct}% do valor pago.` + (d.active ? '' : ' (Cupom pausado: novas compras não usam o desconto.)');
+      $('total').textContent = brl(d.total);
+      $('totalNote').textContent = `${qtd({ count: d.pendingHold.count + d.payable.count + d.paid.count })} contadas`;
+      $('hold').textContent = vendas(d.pendingHold); $('hold').nextElementSibling.textContent = `${qtd(d.pendingHold)}. Vendas dentro dos 7 dias de arrependimento do comprador.`;
+      $('due').textContent = vendas(d.payable); $('due').nextElementSibling.textContent = `${qtd(d.payable)}. Prazo vencido; sai por Pix quando chegar ao mínimo.`;
+      $('paid').textContent = vendas(d.paid); $('paid').nextElementSibling.textContent = `${qtd(d.paid)}. Pix que já foi feito para você.`;
+      $('canc').textContent = vendas(d.cancelled); $('canc').nextElementSibling.textContent = `${qtd(d.cancelled)}. Reembolsadas ou contestadas; não contam no total.`;
+      const r = $('rules'); r.textContent = '';
+      const li = (html) => { const p = document.createElement('p'); p.style.margin = '4px 0'; p.append(...html); r.append(p); };
+      const b = (t) => Object.assign(document.createElement('b'), { textContent: t });
+      li(['O pagamento é feito por Pix no fim do mês, a partir de ', b(brl(d.min)), ' acumulados em "A receber". O que não chega ao mínimo passa para o mês seguinte.']);
+      if (d.missing > 0) li(['Faltam ', b(brl(d.missing)), ' em "A receber" para chegar ao mínimo.']);
+      if (d.nextRelease) li(['Próxima comissão em espera libera em ', b(day(d.nextRelease)), '.']);
+      $('when').textContent = 'Atualizado às ' + new Date().toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' });
+    }
+    async function load() {
+      access = readAccess();
+      if (!access) return show('Falta o seu link', 'Abra o link do painel que você recebeu do MultiIdleVerse. Ele termina com um código longo depois do #.');
+      $('refresh').disabled = true;
+      try {
+        const r = await fetch(API + '/v1/partner/me', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ access }) });
+        if (r.status === 404) return show('Link inválido ou antigo', 'Peça um link novo ao MultiIdleVerse. Quando um novo é gerado, o anterior deixa de valer.');
+        if (!r.ok) throw new Error(String(r.status));
+        fill(await r.json());
+      } catch { if ($('panel').hidden) show('Não consegui carregar', 'Tente de novo em alguns minutos.'); else $('when').textContent = 'Não consegui atualizar agora.'; }
+      finally { $('refresh').disabled = false; }
+    }
+    $('refresh').addEventListener('click', load);
+    addEventListener('hashchange', () => { $('panel').hidden = true; load(); });
+    load();
+  </script>
+</body>
+</html>
