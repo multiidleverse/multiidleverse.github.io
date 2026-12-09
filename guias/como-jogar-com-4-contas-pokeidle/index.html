@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Como jogar com 4 contas no PokeIdle (e o que os Termos permitem) — MultiIdleVerse</title>
+  <meta name="description" content="Até quantas contas pode ter no PokeIdle, o que dá ban e três jeitos de jogar com 4 contas ao mesmo tempo, com os prós e contras de cada um.">
+  <meta property="og:title" content="Como jogar com 4 contas no PokeIdle (e o que os Termos permitem)">
+  <meta property="og:description" content="Limite de contas, o que dá ban e três jeitos de jogar com 4 contas ao mesmo tempo. Guia não oficial.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://multiidleverse.github.io/guias/como-jogar-com-4-contas-pokeidle/">
+  <meta property="og:image" content="https://multiidleverse.github.io/img/og.png">
+  <meta property="og:locale" content="pt_BR">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#f0a63a">
+  <link rel="canonical" href="https://multiidleverse.github.io/guias/como-jogar-com-4-contas-pokeidle/">
+  <link rel="icon" href="../../img/logo.svg" type="image/svg+xml">
+  <style>
+    :root { --bg: #0d0f13; --bg2: #14171d; --bg3: #1b1f27; --line: #262b35; --text: #e8eaef; --dim: #9198a6; --accent: #f0a63a; --accent-ink: #1a1206; --r: 14px; }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--bg); color: var(--text); font: 17px/1.7 "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif; }
+    a { color: var(--accent); }
+    .wrap { max-width: 760px; margin: 0 auto; padding: 0 24px; }
+    header.top { border-bottom: 1px solid var(--line); background: rgba(13, 15, 19, .86); }
+    header.top .wrap { display: flex; align-items: center; gap: 14px; height: 60px; max-width: 1120px; }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; color: var(--text); text-decoration: none; font-size: 18px; }
+    .brand img { width: 30px; height: 30px; }
+    .brand span { color: var(--accent); }
+    header.top a.back { margin-left: auto; color: var(--dim); text-decoration: none; font-size: 14px; }
+    h1 { font-size: clamp(30px, 5vw, 44px); line-height: 1.12; letter-spacing: -.8px; margin: 48px 0 12px; }
+    h2 { font-size: 26px; line-height: 1.2; margin: 44px 0 10px; letter-spacing: -.3px; }
+    h3 { font-size: 20px; margin: 28px 0 6px; }
+    p, li { color: #d3d6de; }
+    .note { color: var(--dim); font-size: 14.5px; border-left: 3px solid var(--line); padding: 4px 0 4px 14px; margin: 0 0 24px; }
+    ul { padding-left: 22px; }
+    li { margin: 6px 0; }
+    .box { background: var(--bg2); border: 1px solid var(--line); border-radius: var(--r); padding: 18px 22px; margin: 18px 0; }
+    table { width: 100%; border-collapse: collapse; margin: 14px 0; font-size: 15.5px; }
+    th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--line); }
+    th { color: var(--dim); font-weight: 600; font-size: 13.5px; text-transform: uppercase; letter-spacing: .5px; }
+    .btn { display: inline-block; padding: 12px 20px; border-radius: 12px; font-weight: 700; text-decoration: none; background: var(--accent); color: var(--accent-ink); margin-top: 6px; }
+    details { border-bottom: 1px solid var(--line); padding: 12px 0; }
+    summary { cursor: pointer; font-weight: 600; }
+    footer { border-top: 1px solid var(--line); margin-top: 64px; padding: 28px 0 48px; color: var(--dim); font-size: 13.5px; }
+  </style>
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+    {"@type":"Question","name":"Quantas contas posso ter no PokeIdle?","acceptedAnswer":{"@type":"Answer","text":"Até 4 por pessoa, somando todas as redes e aparelhos, segundo a seção 5 dos Termos do pokeidle.io."}},
+    {"@type":"Question","name":"O que acontece se eu tiver 5 contas?","acceptedAnswer":{"@type":"Answer","text":"Os Termos tratam como multiconta: todas as contas da pessoa recebem banimento de acesso, e a tabela de penalidades prevê banimento permanente."}},
+    {"@type":"Question","name":"Posso usar automação no PokeIdle?","acceptedAnswer":{"@type":"Answer","text":"Os Termos permitem automação, inclusive a extensão oficial, desde que ela não explore falhas, não burle limites como o de contas por pessoa e por rede e não sobrecarregue o servidor."}},
+    {"@type":"Question","name":"Posso usar VPN para separar as contas?","acceptedAnswer":{"@type":"Answer","text":"Não. VPN, VPS e proxy são proibidos para criar conta, entrar ou jogar."}},
+    {"@type":"Question","name":"O PokeIdle Deck RF é oficial?","acceptedAnswer":{"@type":"Answer","text":"Não. É um app independente, sem vínculo com a equipe do pokeidle.io."}}
+  ]}
+  </script>
+</head>
+<body>
+  <header class="top"><div class="wrap">
+    <a class="brand" href="../../"><img src="../../img/logo.svg" alt=""> Multi<span>Idle</span>Verse</a>
+    <a class="back" href="https://multiidleverse.github.io/pokeidle-deck-rf/">PokeIdle Deck RF</a>
+  </div></header>
+
+  <main class="wrap">
+    <h1>Como jogar com 4 contas no PokeIdle (e o que os Termos permitem)</h1>
+    <p class="note">Guia não oficial, sem vínculo com o pokeidle.io. As regras mudam: confira sempre os Termos oficiais em <a href="https://pokeidle.io/terms">pokeidle.io/terms</a> antes de decidir. Última conferência: 09/12/2026.</p>
+
+    <h2>O que os Termos dizem sobre várias contas</h2>
+    <p>Segundo a seção 5 dos Termos, resumido:</p>
+    <ul>
+      <li>Cada pessoa pode ter <strong>até 4 contas</strong>, somando todas as redes e aparelhos.</li>
+      <li>Cada rede (a mesma internet) aceita até 4 contas criadas e até 4 conectadas ao mesmo tempo.</li>
+      <li><strong>VPN, VPS e proxy são proibidos</strong> para criar conta, entrar ou jogar.</li>
+      <li>A conta é pessoal: vender, emprestar ou dividir conta é proibido.</li>
+      <li>A <strong>automação é permitida</strong>, desde que não explore falhas, não burle os limites de contas por pessoa e por rede e não sobrecarregue o servidor.</li>
+      <li>Passar de 4 contas por pessoa leva à sanção de multiconta: banimento de acesso nas contas, e a tabela de penalidades prevê banimento permanente.</li>
+    </ul>
+    <p>Quatro contas é o teto, não a meta. Se a sua regra pessoal for "nunca passar de 4 e nunca usar VPN", você fica dentro do que está escrito.</p>
+
+    <h2>Três jeitos de jogar com 4 contas ao mesmo tempo</h2>
+
+    <h3>1. Abas ou janelas do navegador</h3>
+    <p>Use perfis diferentes do navegador, um por conta. Cada conta joga em um lugar por vez: abrir a mesma conta em outra aba pausa a primeira.</p>
+    <ul>
+      <li><strong>Bom:</strong> de graça, nada para instalar.</li>
+      <li><strong>Ruim:</strong> é preciso alternar entre abas e acompanhar tudo de olho. O histórico de ganhos fica por sua conta.</li>
+    </ul>
+
+    <h3>2. Extensão oficial de automação</h3>
+    <p>Os Termos citam uma extensão de automação do PokeIdle, disponível no Discord do jogo, no canal #how-to-play.</p>
+    <ul>
+      <li><strong>Bom:</strong> vem do próprio jogo.</li>
+      <li><strong>Ruim:</strong> roda dentro do navegador, e o acompanhamento de ganhos por conta é o que ela mostrar.</li>
+    </ul>
+
+    <h3>3. Apps para Windows que juntam as contas numa janela</h3>
+    <p>Existem apps da comunidade que mostram até 4 contas lado a lado. Os que conhecemos são o <strong>IdleDeck</strong>, o <strong>PokeIdle Hub</strong> e o <strong>PokeIdle Deck RF</strong> (este é nosso). Todos são não oficiais.</p>
+    <ul>
+      <li><strong>Bom:</strong> tudo numa tela, com avisos e histórico.</li>
+      <li><strong>Ruim:</strong> são apps de terceiros. Prefira um que você consiga conferir (código aberto, por exemplo) e leia o que ele pede antes de instalar. Os Termos não citam nenhum app pelo nome, então vale a regra geral da automação.</li>
+    </ul>
+
+    <div class="box">
+      <strong>Sobre o PokeIdle Deck RF.</strong> É gratuito, para Windows. Abre até 4 contas (e nunca mais), guarda os ganhos por conta e por dia com exportação em CSV, avisa de shiny, drop raro, hunt parada e preço de favorito no Mercado, e manda aviso para o celular pelo webhook do Discord. A <strong>recompra automática</strong> de pokébolas, poções e revives é um recurso Premium opcional (R$ 9,90 por 30 dias, Pix, sem renovação automática). Não é afiliado ao jogo.<br>
+      <a class="btn" href="https://multiidleverse.github.io/pokeidle-deck-rf/">Conhecer e baixar</a>
+    </div>
+
+    <h2>Como escolher</h2>
+    <table>
+      <tr><th>Se você quer</th><th>Faça</th></tr>
+      <tr><td>Não instalar nada</td><td>Abas ou perfis do navegador</td></tr>
+      <tr><td>Ficar no que o jogo oferece</td><td>Extensão oficial</td></tr>
+      <tr><td>Ver tudo numa janela, com histórico</td><td>Um app para Windows</td></tr>
+    </table>
+    <p>Em qualquer caso: <strong>não passe de 4 contas, não use VPN ou VPS, não compre nem venda conta</strong>. Nenhum app muda essas regras.</p>
+
+    <h2>O que não prometemos</h2>
+    <p>Ganhar mais com 4 contas depende do jogo, do evento e de como você joga. Nenhum método aqui garante resultado. Quem tem 4 contas costuma usá-las para farmar itens da Outland para a conta principal, mas isso é relato da comunidade, não regra.</p>
+
+    <h2>Perguntas frequentes</h2>
+    <details><summary>Quantas contas posso ter no PokeIdle?</summary><p>Até 4 por pessoa, somando todas as redes e aparelhos, segundo a seção 5 dos Termos.</p></details>
+    <details><summary>O que acontece se eu tiver 5 contas?</summary><p>Os Termos tratam como multiconta: todas as contas da pessoa recebem banimento de acesso, e a tabela de penalidades prevê banimento permanente. Confira os Termos oficiais.</p></details>
+    <details><summary>Posso usar automação?</summary><p>Os Termos permitem, desde que não explore falhas, não burle os limites de contas por pessoa e por rede e não sobrecarregue o servidor.</p></details>
+    <details><summary>Posso usar VPN para separar as contas?</summary><p>Não. VPN, VPS e proxy são proibidos.</p></details>
+    <details><summary>O PokeIdle Deck RF é oficial?</summary><p>Não. É um app independente, sem vínculo com a equipe do pokeidle.io.</p></details>
+  </main>
+
+  <footer><div class="wrap">MultiIdleVerse · projetos de fã, não oficiais, sem ligação com os jogos. As marcas pertencem aos seus donos. · <a href="../../">Início</a> · <a href="../../premium/termos.html">Termos e privacidade</a></div></footer>
+</body>
+</html>
