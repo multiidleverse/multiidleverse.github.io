@@ -39,6 +39,18 @@
     .bad { color: var(--bad); }
     footer { border-top: 1px solid var(--line); margin-top: 40px; padding: 24px 0 44px; color: var(--dim); font-size: 13.5px; }
     footer a { color: var(--accent); }
+    h2 { font-size: 20px; margin: 34px 0 10px; }
+    .rows { background: var(--bg2); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; }
+    .row { display: grid; grid-template-columns: 120px 1fr auto; gap: 12px; align-items: baseline; padding: 11px 16px; border-top: 1px solid var(--line); }
+    .row:first-child { border-top: 0; }
+    .row .d { color: var(--dim); font-size: 14px; }
+    .row .v { font-weight: 700; }
+    .row .s { color: var(--dim); }
+    .row .s.ok { color: var(--ok); }
+    .row .s.bad { color: var(--bad); }
+    .empty { padding: 14px 16px; color: var(--dim); }
+    .note { color: var(--dim); font-size: 13.5px; margin: 8px 2px 0; }
+    @media (max-width: 560px) { .row { grid-template-columns: 1fr auto; gap: 2px 12px; } .row .d { grid-column: 1; grid-row: 1; } .row .v { grid-column: 2; grid-row: 1; } .row .s { grid-column: 1 / -1; grid-row: 2; } }
     [hidden] { display: none !important; }
   </style>
 </head>
@@ -57,6 +69,11 @@
         <div class="card off"><div class="l">Cancelado</div><div class="n" id="canc"></div><div class="d">Vendas reembolsadas ou contestadas. Não contam no total.</div></div>
       </div>
       <div class="info" id="rules"></div>
+      <h2>Suas vendas</h2>
+      <div class="rows" id="sales"></div>
+      <p class="note" id="salesNote"></p>
+      <h2>Pix que você já recebeu</h2>
+      <div class="rows" id="payouts"></div>
       <p><button class="btn" id="refresh" type="button">Atualizar</button> <span class="sub" id="when"></span></p>
     </div>
   </main>
@@ -71,6 +88,29 @@
     const qtd = (b) => `${b.count} ${b.count === 1 ? 'venda' : 'vendas'}`;
     const day = (t) => new Date(t).toLocaleDateString('pt-BR', { day: '2-digit', month: 'long' });
     function show(title, text) { $('panel').hidden = true; $('msg').hidden = false; $('msgTitle').textContent = title; $('msgText').textContent = text; }
+    const dmy = (t) => new Date(t).toLocaleDateString('pt-BR', { day: '2-digit', month: '2-digit', year: 'numeric' });
+    function row(box, date, value, status, cls) {
+      const r = document.createElement('div'); r.className = 'row';
+      const d = Object.assign(document.createElement('span'), { className: 'd', textContent: date });
+      const v = Object.assign(document.createElement('span'), { className: 'v', textContent: value });
+      const s = Object.assign(document.createElement('span'), { className: 's ' + (cls || ''), textContent: status });
+      r.append(d, s, v); box.append(r);
+    }
+    function lists(d) {
+      const sb = $('sales'); sb.textContent = '';
+      const txt = { payable: ['a receber', 'ok'], cancelled: ['cancelada (reembolso ou contestação)', 'bad'] };
+      for (const v of d.sales) {
+        let t = txt[v.state];
+        if (v.state === 'hold') t = ['em espera, libera em ' + dmy(v.releaseAt), ''];
+        if (v.state === 'paid') t = [v.clawback ? 'paga, mas reembolsada depois' : 'paga' + (v.paidAt ? ' em ' + dmy(v.paidAt) : ''), v.clawback ? 'bad' : 'ok'];
+        row(sb, dmy(v.at), brl(v.commission), t[0], t[1]);
+      }
+      if (!d.sales.length) sb.append(Object.assign(document.createElement('div'), { className: 'empty', textContent: 'Ainda não houve vendas com o seu cupom.' }));
+      $('salesNote').textContent = d.salesTotal > d.sales.length ? `Mostrando as ${d.sales.length} vendas mais recentes de ${d.salesTotal}.` : '';
+      const pb = $('payouts'); pb.textContent = '';
+      for (const p of d.payouts) row(pb, dmy(p.at), brl(p.total), `${p.count} ${p.count === 1 ? 'venda' : 'vendas'} pagas`, 'ok');
+      if (!d.payouts.length) pb.append(Object.assign(document.createElement('div'), { className: 'empty', textContent: 'Nenhum Pix feito ainda.' }));
+    }
     function fill(d) {
       $('msg').hidden = true; $('panel').hidden = false;
       $('title').textContent = d.name ? `Olá, ${d.name}` : 'Painel do criador';
@@ -87,6 +127,7 @@
       li(['O pagamento é feito por Pix no fim do mês, a partir de ', b(brl(d.min)), ' acumulados em "A receber". O que não chega ao mínimo passa para o mês seguinte.']);
       if (d.missing > 0) li(['Faltam ', b(brl(d.missing)), ' em "A receber" para chegar ao mínimo.']);
       if (d.nextRelease) li(['Próxima comissão em espera libera em ', b(day(d.nextRelease)), '.']);
+      lists(d);
       $('when').textContent = 'Atualizado às ' + new Date().toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' });
     }
     async function load() {
