@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Jogos — MultiIdleVerse</title>
+  <meta name="description" content="Os jogos da MultiIdleVerse. Em desenvolvimento: ZumbiGrinder, RPG idle de sobrevivência zumbi para navegador. Entre no Discord e receba suas recompensas.">
+  <meta property="og:title" content="Jogos — MultiIdleVerse">
+  <meta property="og:description" content="Os jogos da MultiIdleVerse. Em desenvolvimento: ZumbiGrinder, RPG idle de sobrevivência zumbi para navegador. Entre no Discord e receba suas recompensas.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://multiidleverse.github.io/jogos/">
+  <meta property="og:image" content="https://multiidleverse.github.io/img/og.png">
+  <meta property="og:locale" content="pt_BR">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#f0a63a">
+  <link rel="canonical" href="https://multiidleverse.github.io/jogos/">
+  <link rel="icon" href="../img/logo.svg" type="image/svg+xml">
+  <style>
+    :root {
+      --bg: #0d0f13; --bg2: #14171d; --bg3: #1b1f27; --line: #262b35; --text: #e8eaef; --dim: #9198a6;
+      --accent: #f0a63a; --accent-ink: #1a1206; --ok: #5cc8a8; --violet: #9b8cff; --r: 14px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; background: var(--bg); color: var(--text); font: 16px/1.6 "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif; }
+    a { color: var(--accent); }
+    img { max-width: 100%; display: block; }
+    .wrap { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+
+    header.top { position: sticky; top: 0; z-index: 10; background: rgba(13, 15, 19, .86); backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
+    header.top .wrap { display: flex; align-items: center; gap: 14px; height: 60px; }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; letter-spacing: .2px; color: var(--text); text-decoration: none; font-size: 18px; }
+    .brand img { width: 30px; height: 30px; }
+    .brand span { color: var(--accent); }
+    nav.links { margin-left: auto; display: flex; gap: 22px; font-size: 14px; }
+    nav.links a { color: var(--dim); text-decoration: none; }
+    nav.links a:hover { color: var(--text); }
+
+    .hero { position: relative; padding: 96px 0 72px; overflow: hidden; }
+    .hero::before { content: ""; position: absolute; inset: -40% -10% auto auto; width: 720px; height: 720px; border-radius: 50%;
+      background: radial-gradient(circle, rgba(240, 166, 58, .18), transparent 62%); pointer-events: none; }
+    .hero::after { content: ""; position: absolute; left: -200px; bottom: -320px; width: 640px; height: 640px; border-radius: 50%;
+      background: radial-gradient(circle, rgba(155, 140, 255, .12), transparent 62%); pointer-events: none; }
+    .hero .wrap { position: relative; display: grid; grid-template-columns: 1.2fr .8fr; gap: 48px; align-items: center; }
+    .hero h1 { font-size: clamp(36px, 5vw, 60px); line-height: 1.05; margin: 0 0 20px; letter-spacing: -1.2px; }
+    .hero h1 em { font-style: normal; color: var(--accent); }
+    .hero p.lead { font-size: 19px; color: var(--dim); margin: 0 0 30px; max-width: 32em; }
+    .orbit { width: 100%; max-width: 360px; justify-self: center; }
+    .orbit .spin { transform-origin: 160px 160px; animation: spin 40s linear infinite; }
+    .orbit .spin2 { transform-origin: 160px 160px; animation: spin 26s linear infinite reverse; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    .btn { display: inline-flex; align-items: center; gap: 10px; padding: 14px 22px; border-radius: 12px; font-weight: 700; font-size: 16px; text-decoration: none; border: 1px solid var(--line); color: var(--text); background: var(--bg3); transition: transform .12s, background .12s; }
+    .btn:hover { transform: translateY(-1px); background: #232833; }
+    .btn.primary { background: var(--accent); color: var(--accent-ink); border-color: transparent; box-shadow: 0 8px 30px rgba(240, 166, 58, .25); }
+    .btn.primary:hover { background: #f7b553; }
+    .cta { display: flex; flex-wrap: wrap; gap: 14px; }
+
+    section { padding: 64px 0; border-top: 1px solid var(--line); }
+    section h2 { font-size: 30px; margin: 0 0 8px; letter-spacing: -.4px; }
+    section .sub { color: var(--dim); margin: 0 0 32px; max-width: 46em; }
+
+    .products { display: grid; grid-template-columns: 1.4fr 1fr; gap: 20px; }
+    .card { background: var(--bg2); border: 1px solid var(--line); border-radius: 18px; overflow: hidden; display: flex; flex-direction: column; }
+    .card .shot { aspect-ratio: 1200 / 630; background: var(--bg3) center / cover no-repeat; border-bottom: 1px solid var(--line); }
+    .card .body { padding: 22px 24px 24px; display: flex; flex-direction: column; gap: 12px; flex: 1; }
+    .card h3 { margin: 0; font-size: 22px; display: flex; align-items: center; gap: 10px; }
+    .card h3 img { width: 30px; height: 30px; }
+    .card p { margin: 0; color: var(--dim); }
+    .tags { display: flex; flex-wrap: wrap; gap: 8px; }
+    .tag { font-size: 12px; font-weight: 600; letter-spacing: .3px; border: 1px solid var(--line); border-radius: 999px; padding: 2px 10px; color: var(--dim); }
+    .tag.ok { color: var(--ok); border-color: rgba(92, 200, 168, .5); }
+    .card .cta { margin-top: auto; padding-top: 6px; }
+    .card.soon { border-style: dashed; background: transparent; justify-content: center; }
+    .card.soon .body { justify-content: center; align-items: flex-start; }
+    .card.soon .big { font-size: 40px; line-height: 1; }
+    .meta { font-size: 13px; color: var(--dim); }
+
+    .values { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+    .v { background: var(--bg2); border: 1px solid var(--line); border-radius: var(--r); padding: 20px; }
+    .v .ico { font-size: 22px; margin-bottom: 10px; }
+    .v h3 { margin: 0 0 6px; font-size: 17px; }
+    .v p { margin: 0; color: var(--dim); font-size: 14.5px; }
+
+    footer { border-top: 1px solid var(--line); padding: 32px 0 48px; color: var(--dim); font-size: 13.5px; }
+    footer .wrap { display: flex; flex-wrap: wrap; gap: 12px 32px; justify-content: space-between; }
+
+    @media (max-width: 900px) {
+      .hero { padding-top: 56px; }
+      .hero .wrap, .products { grid-template-columns: 1fr; }
+      .orbit { max-width: 240px; }
+      .values { grid-template-columns: 1fr 1fr; }
+      nav.links { display: none; }
+    }
+    @media (max-width: 560px) { .values { grid-template-columns: 1fr; } }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .btn { transition: none; } .orbit .spin, .orbit .spin2 { animation: none; } }
+  
+    .page { padding: 64px 0 48px; }
+    .page h1 { font-size: clamp(32px, 4.5vw, 48px); line-height: 1.08; margin: 0 0 14px; letter-spacing: -1px; }
+    .page h1 em { font-style: normal; color: var(--accent); }
+    .page .lead { font-size: 18px; color: var(--dim); max-width: 38em; margin: 0 0 28px; }
+    .page ul { color: var(--dim); padding-left: 20px; } .page li { margin: 6px 0; }
+    .page li b { color: var(--text); }
+  </style>
+</head>
+<body>
+  <header class="top">
+    <div class="wrap">
+      <a class="brand" href="../"><img src="../img/logo.svg" alt=""><b>Multi<span>Idle</span>Verse</b></a>
+      <nav class="links">
+        <a href="../jogos/">Jogos</a>
+        <a href="../#produtos">Apps</a>
+        <a href="../premium/">Premium</a>
+        <a href="https://discord.gg/3dQADJpFtW">Discord</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="page"><div class="wrap">
+    <h1>Os <em>jogos</em> da MultiIdleVerse</h1>
+    <p class="lead">Além dos apps de apoio, a MultiIdleVerse cria os próprios jogos. Entre no Discord para acompanhar cada lançamento e receber as recompensas por lá.</p>
+    <div class="products">
+      <article class="card">
+        <div class="body">
+          <h3>ZumbiGrinder</h3>
+          <div class="tags"><span class="tag">Em desenvolvimento</span><span class="tag">Navegador</span><span class="tag">RPG idle</span></div>
+          <p>RPG idle de sobrevivência zumbi, em mundo aberto e pixel art vista de cima. Jogo original da MultiIdleVerse.</p>
+          <div class="cta">
+            <a class="btn primary" href="https://discord.gg/3dQADJpFtW">Entrar no Discord</a>
+            <a class="btn" href="zumbigrinder/">Saber mais</a>
+          </div>
+        </div>
+      </article>
+      <article class="card soon">
+        <div class="body">
+          <div class="big">✦</div>
+          <h3>Mais jogos a caminho</h3>
+          <p>Novos jogos entram aqui conforme ficam prontos. O aviso sai primeiro no Discord.</p>
+          <div class="cta"><a class="btn" href="https://discord.gg/3dQADJpFtW">Avisar no Discord</a></div>
+        </div>
+      </article>
+    </div>
+  </div></div>
+  <footer>
+    <div class="wrap">
+      <span>MultiIdleVerse · jogos próprios e apps de fã. Os apps não são oficiais e não têm ligação com os jogos que apoiam. As marcas pertencem aos seus donos.</span>
+      <span><a href="../">Início</a> · <a href="../jogos/">Jogos</a> · <a href="https://discord.gg/3dQADJpFtW">Discord</a> · <a href="../premium/termos.html">Termos e privacidade</a></span>
+    </div>
+  </footer>
+</body>
+</html>
