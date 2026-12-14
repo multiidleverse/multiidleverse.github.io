@@ -4,12 +4,12 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>ZumbiGrinder — RPG idle de sobrevivência zumbi | MultiIdleVerse</title>
-  <meta name="description" content="ZumbiGrinder: RPG idle de sobrevivência zumbi para navegador, em pixel art. Em desenvolvimento pela MultiIdleVerse. Entre no Discord e receba as recompensas de lançamento.">
+  <meta name="description" content="ZumbiGrinder: RPG idle de sobrevivência zumbi no navegador, em pixel art. Monte um time de 4 e cace. Em testes pela MultiIdleVerse; acompanhe pelo Discord.">
   <meta property="og:title" content="ZumbiGrinder — RPG idle de sobrevivência zumbi | MultiIdleVerse">
-  <meta property="og:description" content="ZumbiGrinder: RPG idle de sobrevivência zumbi para navegador, em pixel art. Em desenvolvimento pela MultiIdleVerse. Entre no Discord e receba as recompensas de lançamento.">
+  <meta property="og:description" content="ZumbiGrinder: RPG idle de sobrevivência zumbi no navegador, em pixel art. Monte um time de 4 e cace. Em testes pela MultiIdleVerse; acompanhe pelo Discord.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://multiidleverse.github.io/jogos/zumbigrinder/">
-  <meta property="og:image" content="https://multiidleverse.github.io/img/og.png">
+  <meta property="og:image" content="https://multiidleverse.github.io/img/zumbigrinder/og.png">
   <meta property="og:locale" content="pt_BR">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="theme-color" content="#f0a63a">
@@ -101,6 +101,10 @@
     .page .lead { font-size: 18px; color: var(--dim); max-width: 38em; margin: 0 0 28px; }
     .page ul { color: var(--dim); padding-left: 20px; } .page li { margin: 6px 0; }
     .page li b { color: var(--text); }
+    .shot-hero { width: 100%; height: auto; border-radius: 18px; border: 1px solid var(--line); image-rendering: pixelated; margin-top: 36px; }
+    .shots { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .shots img { width: 100%; height: auto; border-radius: var(--r); border: 1px solid var(--line); image-rendering: pixelated; }
+    @media (max-width: 720px) { .shots { grid-template-columns: 1fr; } }
   </style>
 </head>
 <body>
@@ -118,20 +122,37 @@
 
   <div class="page"><div class="wrap">
     <h1><em>ZumbiGrinder</em></h1>
-    <p class="lead">RPG idle de sobrevivência zumbi para jogar no navegador, em mundo aberto e pixel art vista de cima. Um jogo original da MultiIdleVerse, em desenvolvimento.</p>
+    <p class="lead">O fim do mundo é o seu expediente. RPG idle de sobrevivência zumbi para jogar no navegador, em mundo aberto e pixel art vista de cima. Um jogo original da MultiIdleVerse, em testes.</p>
     <div class="cta">
       <a class="btn primary" href="https://discord.gg/F9WTHt645W">Entrar no Discord</a>
       <a class="btn" href="../">Todos os jogos</a>
     </div>
+    <img class="shot-hero" src="../../img/zumbigrinder/periferia-perto.png" width="1600" height="900" alt="Time de quatro personagens lutando contra zumbis numa rua">
   </div></div>
   <section>
     <div class="wrap">
-      <h2>Como receber as recompensas</h2>
-      <p class="sub">As recompensas de lançamento do ZumbiGrinder são entregues pelo Discord. Os detalhes saem por lá antes de o jogo abrir.</p>
+      <h2>Monte o seu time</h2>
+      <p class="sub">Até 4 personagens caçam juntos em auto-batalha enquanto a aba fica aberta. O time equilibrado aguenta mais.</p>
+      <ul>
+        <li><b>Militar (dano):</b> derruba a horda de longe.</li>
+        <li><b>Segurança (tank):</b> segura os zumbis na porrada.</li>
+        <li><b>Médico (cura):</b> mantém o time de pé.</li>
+        <li><b>Cozinheiro (buff):</b> comida boa, caçada longa.</li>
+      </ul>
+      <div class="shots" style="margin-top:28px">
+        <img src="../../img/zumbigrinder/periferia.png" width="1600" height="900" loading="lazy" alt="Rua da Periferia Abandonada à noite, com casas e zumbis">
+        <img src="../../img/zumbigrinder/distrito.png" width="1600" height="900" loading="lazy" alt="Time de caça cercado por zumbis no distrito">
+      </div>
+      <p class="meta" style="margin-top:14px">Imagens da versão em testes; o jogo ainda pode mudar.</p>
+    </div>
+  </section>
+  <section>
+    <div class="wrap">
+      <h2>Quer entrar cedo?</h2>
+      <p class="sub">O ZumbiGrinder ainda está em testes. O alpha é fechado, não usa dinheiro real e o progresso será apagado no fim.</p>
       <ul>
         <li><b>1.</b> Entre no servidor do Discord da MultiIdleVerse.</li>
-        <li><b>2.</b> Leia os avisos do canal de novidades do ZumbiGrinder.</li>
-        <li><b>3.</b> Acompanhe os comandos e o passo a passo quando o jogo abrir.</li>
+        <li><b>2.</b> Acompanhe o canal #avisos: é lá que saem as novidades e a abertura.</li>
       </ul>
       <p style="margin-top:24px"><a class="btn primary" href="https://discord.gg/F9WTHt645W">Entrar no Discord</a></p>
     </div>
