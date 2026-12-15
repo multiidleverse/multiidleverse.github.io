@@ -105,6 +105,12 @@
     .shots { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
     .shots img { width: 100%; height: auto; border-radius: var(--r); border: 1px solid var(--line); image-rendering: pixelated; }
     @media (max-width: 720px) { .shots { grid-template-columns: 1fr; } }
+    .prereg { max-width: 560px; margin: 4px 0 22px; padding: 16px 18px; border: 1px solid var(--line); border-radius: var(--r); background: rgba(255,255,255,.03); }
+    .prereg-top { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+    .prereg-top b { font-size: 22px; color: var(--accent); }
+    .prereg-top span, .prereg-sub { color: var(--dim); font-size: 14px; }
+    .prereg-bar { height: 10px; border-radius: 6px; background: rgba(255,255,255,.08); overflow: hidden; margin: 10px 0 6px; }
+    .prereg-bar i { display: block; height: 100%; width: 0; background: var(--accent); border-radius: 6px; transition: width .6s ease; }
   </style>
 </head>
 <body>
@@ -149,7 +155,12 @@
   <section>
     <div class="wrap">
       <h2>Quer entrar cedo?</h2>
-      <p class="sub">O ZumbiGrinder ainda está em testes. O alpha é fechado, não usa dinheiro real e o progresso será apagado no fim.</p>
+      <p class="sub">O ZumbiGrinder começa no alpha, a primeira de três fases (alpha, beta e lançamento). O progresso fica: quem entra primeiro sai na frente. O alpha não usa dinheiro real.</p>
+      <div id="prereg" class="prereg" hidden>
+        <div class="prereg-top"><b id="prereg-n"></b><span id="prereg-meta"></span></div>
+        <div class="prereg-bar" id="prereg-bar" hidden><i id="prereg-fill"></i></div>
+        <div class="prereg-sub" id="prereg-sub"></div>
+      </div>
       <ul>
         <li><b>1.</b> Entre no servidor do Discord do ZumbiGrinder.</li>
         <li><b>2.</b> Use <b>/resgatar</b> no canal #comandos e garanta <b>+50% de XP por 7 dias</b> de jogo (1 por conta do Discord, com 30 dias ou mais).</li>
@@ -171,5 +182,30 @@
       <span><a href="../../">Início</a> · <a href="../../jogos/">Jogos</a> · <a href="https://discord.gg/n3ZC2BddrJ">Discord</a> · <a href="../../premium/termos.html">Termos e privacidade</a></span>
     </div>
   </footer>
+  <script>
+    // Contador do pré-registro (quem usou /resgatar). Números reais, lidos do Worker; se falhar, a caixa fica escondida.
+    // Metas só aparecem quando o prêmio de cada uma estiver definido (MOSTRAR_METAS = true).
+    (function () {
+      var MOSTRAR_METAS = false, MIN_PUBLICO = 25;
+      fetch('https://multiidleverse-premium.multiidleverse-premium.workers.dev/v1/zg/pre-registro')
+        .then(function (r) { return r.ok ? r.json() : null; })
+        .then(function (j) {
+          if (!j || !j.ok) return;
+          var n = j.preRegistrados || 0, box = document.getElementById('prereg');
+          document.getElementById('prereg-n').textContent = n >= MIN_PUBLICO ? n.toLocaleString('pt-BR') + ' pré-registrados' : 'Pré-registro aberto';
+          var sub = [];
+          if (n < MIN_PUBLICO) sub.push('seja um dos primeiros');
+          if (j.membrosDiscord >= MIN_PUBLICO) sub.push(j.membrosDiscord.toLocaleString('pt-BR') + ' no Discord');
+          document.getElementById('prereg-sub').textContent = sub.length ? sub.join(' · ') : '';
+          if (MOSTRAR_METAS && j.proximaMeta) {
+            var ant = (j.atingidas || []).slice(-1)[0] || 0;
+            document.getElementById('prereg-meta').textContent = 'próxima meta: ' + j.proximaMeta.toLocaleString('pt-BR');
+            document.getElementById('prereg-bar').hidden = false;
+            document.getElementById('prereg-fill').style.width = Math.max(2, Math.min(100, ((n - ant) / (j.proximaMeta - ant)) * 100)) + '%';
+          }
+          box.hidden = false;
+        }).catch(function () {});
+    })();
+  </script>
 </body>
 </html>
